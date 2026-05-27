@@ -1,3 +1,3 @@
 export const personalData = {
-    resume: "/CV-desarrollador-marcos-solis.pdf"
+    resume: "/SolisMarcos_desarrollador_2026.pdf"
 }

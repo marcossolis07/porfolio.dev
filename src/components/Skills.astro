@@ -1,22 +1,24 @@
 ---
-import Section from "./Section.astro";
-import Social from "../components/Social.astro";
 import HTML from "../icons/Html.astro";
 import CSS from "../icons/Css.astro";
 import JavaScript from "../icons/JavaScript.astro";
 import TypeScript from "../icons/TypeScript.astro";
 import React from "../icons/React.astro";
 import Node from "../icons/Node.astro";
-import MySQL from "../icons/MySql.astro";
-import Git from "../icons/Git.astro";
 import GitHub from "../icons/GitHub.astro";
+import Git from "../icons/Git.astro";
 import Next from "../icons/Next.astro";
 import Tailwind from "../icons/Tailwind.astro";
-import Redux from "../icons/Redux.astro";
 import MongoDB from "../icons/MongoDB.astro";
-import Figma from "../icons/Figma.astro";
 import PHP from "../icons/PHP.astro";
+import Java from "../icons/Java.astro";
+import Express from "../icons/Express.astro";
+import MySQL from "../icons/MySql.astro";
+import PostgreSQL from "../icons/PostgreSQL.astro";
+import Linux from "../icons/Linux.astro";
 import Docker from "../icons/Docker.astro";
+import WordPress from "../icons/WordPress.astro";
+import Cursor from "../icons/Cursor.astro";
 
 const SKILLS_ICONS: Record<string, any> = {
   HTML,
@@ -25,134 +27,160 @@ const SKILLS_ICONS: Record<string, any> = {
   TypeScript,
   React,
   Node,
-  MySQL,
-  Git,
   GitHub,
+  Git,
   Next,
   Tailwind,
-  Redux,
   MongoDB,
-  Figma,
   PHP,
+  Java,
+  Express,
+  MySQL,
+  PostgreSQL,
+  Linux,
   Docker,
+  WordPress,
+  "Herramientas IA": Cursor,
 };
+
 const skills = [
-  {
-    name: "HTML",
-    keywords: ["Desarrollo Web", "Frontend"],
-  },
-  {
-    name: "CSS",
-    keywords: ["Desarrollo Web", "Frontend", "Diseño Responsive"],
-  },
-  {
-    name: "JavaScript",
-    keywords: ["Desarrollo Web", "Frontend", "Backend", "Fullstack"],
-  },
-  {
-    name: "Tailwind",
-    keywords: [
-      "Desarrollo Web",
-      "Frontend",
-      "CSS Framework",
-      "Diseño Responsive",
-    ],
-  },
-  {
-    name: "TypeScript",
-    keywords: ["Desarrollo Web", "Frontend", "Backend", "JavaScript Superset"],
-  },
-  {
-    name: "Node",
-    keywords: ["Desarrollo Web", "Backend", "JavaScript", "Servidor"],
-  },
-  {
-    name: "MySQL",
-    keywords: ["Bases de Datos", "SQL", "Almacenamiento de Datos", "Backend"],
-  },
-  {
-    name: "Git",
-    keywords: ["Control de Versiones", "Colaboración", "Código Fuente"],
-  },
-  {
-    name: "GitHub",
-    keywords: ["Control de Versiones", "Colaboración", "Código Fuente", "Git"],
-  },
-  {
-    name: "Next.js",
-    keywords: [
-      "Desarrollo Web",
-      "Frontend",
-      "React Framework",
-      "SSR",
-      "Static Generation",
-    ],
-  },
-  {
-    name: "React",
-    keywords: ["Desarrollo Web", "Frontend", "JavaScript Library", "UI"],
-  },
-  {
-    name: "Redux",
-    keywords: ["Desarrollo Web", "Frontend"],
-  },
-  {
-    name: "MongoDB",
-    keywords: ["Bases de Datos", "Almacenamiento de Datos", "Backend"],
-  },
-  {
-    name: "Figma",
-    keywords: [],
-  },
-  {
-    name: "PHP",
-    keywords: ["Desarrollo Web", "Backend", "Servidor"],
-  },
-  {
-    name: "Docker",
-    keywords: [],
-  },
+  "HTML",
+  "CSS",
+  "JavaScript",
+  "React",
+  "Next.js",
+  "Tailwind",
+  "Node.js",
+  "Java",
+  "Express",
+  "PHP",
+  "MySQL",
+  "MongoDB",
+  "PostgreSQL",
+  "GitHub",
+  "Git",
+  "Linux",
+  "Docker",
+  "WordPress",
+  "TypeScript",
+  "Herramientas IA",
 ];
+
+const iconKeyBySkill: Record<string, string> = {
+  "Next.js": "Next",
+  "Node.js": "Node",
+};
+
+const skillTitles: Record<string, string> = {
+  "Herramientas IA": "Cursor, OpenCode y Codex en el flujo de desarrollo",
+};
 ---
 
-<Section>
-  <ul>
-    {
-      skills.map(({ name }) => {
-        const iconName = name === "Next.js" ? "Next" : name;
-        const Icon = SKILLS_ICONS[iconName];
+<ul class="skills-grid">
+  {
+    skills.map((name) => {
+      const iconKey = iconKeyBySkill[name] ?? name;
+      const Icon = SKILLS_ICONS[iconKey];
 
-        return (
-          <Social>
-            {Icon && <Icon />} <span>{name}</span>
-          </Social>
-        );
-      })
-    }
-  </ul>
-</Section>
+      return (
+        <li class="skill-card" title={skillTitles[name]}>
+          <span class="skill-icon" aria-hidden="true">
+            {Icon && <Icon class="size-5" />}
+          </span>
+          <span class="skill-name">{name}</span>
+        </li>
+      );
+    })
+  }
+</ul>
 
 <style>
-  ul {
-    display: inline-flex;
-    gap: 8px;
-    flex-wrap: wrap;
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    width: 100%;
+    list-style: none;
+    padding: 0;
+    margin: 0;
   }
 
-  li {
-    align-items: center;
-    background: #eee;
-    border-radius: 6px;
-    color: #111;
+  @media (min-width: 640px) {
+    .skills-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 768px) {
+    .skills-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .skill-card {
     display: flex;
-    font-size: 0.8rem;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.75rem 0.875rem;
+    border-radius: 0.875rem;
+    border: 1px solid rgba(209, 213, 219, 0.9);
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(249, 250, 251, 0.92) 100%
+    );
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    color: #1f2937;
+    font-size: 0.875rem;
     font-weight: 500;
-    gap: 4px;
-    padding: 0.2rem 0.6rem;
+    transition:
+      transform 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
   }
 
-  :global(html.dark) li {
-    background: rgba(31, 41, 55, 0.8);
-    color: rgba(229, 231, 235, 0.95);
+  .skill-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(37, 99, 235, 0.35);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.08);
+  }
+
+  .skill-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.625rem;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(229, 231, 235, 0.95);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  }
+
+  .skill-name {
+    line-height: 1.2;
+  }
+
+  :global(html.dark) .skill-card {
+    border-color: rgba(75, 85, 99, 0.85);
+    background: linear-gradient(
+      180deg,
+      rgba(31, 41, 55, 0.92) 0%,
+      rgba(17, 24, 39, 0.92) 100%
+    );
+    color: rgba(243, 244, 246, 0.95);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  }
+
+  :global(html.dark) .skill-card:hover {
+    border-color: rgba(234, 179, 8, 0.45);
+    box-shadow: 0 8px 20px rgba(234, 179, 8, 0.1);
+  }
+
+  :global(html.dark) .skill-icon {
+    background: rgba(255, 255, 255, 0.97);
+    border-color: rgba(209, 213, 219, 0.45);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9);
   }
 </style>
