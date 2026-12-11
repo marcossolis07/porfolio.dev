@@ -1,12 +1,23 @@
 ---
-const { href } = Astro.props;
+interface Props {
+  href: string;
+  variant?: "primary" | "secondary";
+  class?: string;
+}
+
+const { href, variant = "secondary", class: extraClass = "" } = Astro.props;
+
+const variantClasses =
+  variant === "primary"
+    ? "bg-slate-900 text-white border-slate-900 hover:bg-slate-800 dark:bg-sky-500 dark:text-slate-950 dark:border-sky-500 dark:hover:bg-sky-400"
+    : "bg-slate-100 text-slate-800 border-slate-200 hover:bg-slate-200/80 hover:border-slate-300 dark:bg-slate-800/80 dark:text-slate-100 dark:border-slate-700 dark:hover:bg-slate-700/80";
 ---
 
 <a
   href={href}
   target="_blank"
-  aria-label="Link para entrar a la web"
-  class="inline-flex items-center justify-center gap-2 px-3 py-2 space-x-2 text-base transition bg-gray-200 border border-gray-400 text-gray-900 hover:bg-gray-300 hover:border-gray-500 dark:bg-gray-800 dark:border-gray-600 dark:text-white dark:hover:bg-gray-700 dark:hover:border-gray-500 focus-visible:ring-yellow-500/80 text-md group max-w-fit rounded-xl focus:outline-none focus-visible:outline-none focus-visible:ring focus-visible:ring-white focus-visible:ring-offset-2 active:bg-black dark:active:bg-gray-900"
+  rel="noopener noreferrer"
+  class={`inline-flex items-center justify-center gap-2 px-3.5 py-2 text-sm font-medium rounded-xl border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-sky-400 dark:focus-visible:ring-offset-slate-950 ${variantClasses} ${extraClass}`}
 >
   <slot />
 </a>

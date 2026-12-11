@@ -1,164 +1,94 @@
 ---
 import ThemeToggle from "../components/ThemeToggle.astro";
 
-const showExperience = true;
 const navItems = [
-  {
-    title: "Experiencia",
-    label: "experiencia",
-    url: "#experiencia",
-    hidden: !showExperience,
-  },
-  {
-    title: "Proyectos",
-    label: "proyectos",
-    url: "#proyectos",
-  },
-  {
-    title: "Habilidades",
-    label: "habilidades",
-    url: "#habilidades",
-  },
-  {
-    title: "Sobre mí",
-    label: "sobre-mi",
-    url: "#sobre-mi",
-  },
-  {
-    title: "Contacto",
-    label: "contacto",
-    url: "#contacto",
-  },
+  { title: "Experiencia", label: "experiencia", url: "#experiencia" },
+  { title: "Proyectos", label: "proyectos", url: "#proyectos" },
+  { title: "Habilidades", label: "habilidades", url: "#habilidades" },
+  { title: "Sobre mí", label: "sobre-mi", url: "#sobre-mi" },
+  { title: "Contacto", label: "contacto", url: "#contacto" },
 ];
 ---
 
 <header
-  class="fixed top-0 z-10 flex items-center justify-center w-full mx-auto mt-6"
+  class="fixed top-0 inset-x-0 z-50 flex justify-center px-2 sm:px-3 pt-3 sm:pt-4 pointer-events-none"
 >
   <nav
-    class="flex px-3 text-sm font-medium rounded-full text-gray-800 dark:text-gray-200 justify-center items-center"
+    aria-label="Navegación principal"
+    class="pointer-events-auto flex flex-wrap items-center justify-center gap-x-0.5 gap-y-0.5 sm:gap-1 px-2 sm:px-3.5 py-1.5 text-[11px] sm:text-sm font-medium rounded-2xl sm:rounded-full bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/80 text-slate-700 dark:text-slate-200 shadow-sm max-w-full"
   >
     {
-      navItems.filter((link) => !link.hidden).map((link) => (
+      navItems.map((link) => (
         <a
-          class="relative block px-2 py-2 transition hover:text-blue-600 dark:hover:text-yellow-400"
+          class="nav-link relative px-1.5 sm:px-2.5 py-1 rounded-full whitespace-nowrap transition-colors hover:text-blue-600 dark:hover:text-sky-400"
           aria-label={link.label}
           href={link.url}
-          data-nav-anchor={link.url.startsWith("#") ? "true" : undefined}
+          data-nav-anchor="true"
         >
           {link.title}
         </a>
       ))
     }
+    <div class="h-3.5 w-px bg-slate-200 dark:bg-slate-700 mx-0.5 sm:mx-1" aria-hidden="true"></div>
     <ThemeToggle />
   </nav>
 </header>
 
-<style>
-  nav {
-    animation: nav-shadown 1s linear both;
-    animation-timeline: scroll();
-    animation-range: 0 100px;
-  }
-
-  html.dark nav {
-    animation-name: nav-shadown-dark;
-  }
-
-  @keyframes nav-shadown {
-    to {
-      box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
-      border-width: 1px;
-      border-color: rgb(229 231 235);
-      backdrop-filter: blur(20px);
-      background-color: rgba(255, 255, 255, 0.9);
-      border-radius: 9999px;
-    }
-  }
-
-  @keyframes nav-shadown-dark {
-    to {
-      box-shadow: 0 5px 50px -5px rgba(0, 0, 0, 0.3);
-      border-width: 1px;
-      border-color: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(20px);
-      background-color: rgba(31, 41, 55, 0.9);
-      border-radius: 9999px;
-    }
-  }
-</style>
-
 <script is:inline>
-  /** @param {string} hash */
-  function scrollToSectionHash(hash) {
-    const id = hash.startsWith("#") ? hash.slice(1) : hash;
-    if (!id) return false;
-    const el = document.getElementById(id);
-    if (!el) return false;
-    el.scrollIntoView({ behavior: "smooth", block: "start" });
-    history.replaceState(null, "", "#" + id);
-    return true;
-  }
-
-  document.addEventListener("click", (e) => {
-    const t = e.target;
-    if (!(t instanceof Element)) return;
-    const a = t.closest("a[data-nav-anchor]");
-    if (!a || !(a instanceof HTMLAnchorElement)) return;
-    const href = a.getAttribute("href");
-    if (!href || !href.startsWith("#")) return;
-    if (!scrollToSectionHash(href)) return;
-    e.preventDefault();
-  });
-
-  document.addEventListener("astro:page-load", () => {
-    if (typeof window === "undefined" || !window.location.hash) return;
-    requestAnimationFrame(function () {
-      scrollToSectionHash(window.location.hash);
-    });
-  });
-</script>
-
-<!-- Este script utiliza el IntersectionObserver para observar cuándo las secciones de la página son visibles en el viewport y resalta el enlace de navegación correspondiente a la sección visible.  -->
-<!-- <script>
-  document.addEventListener("astro:page-load", () => {
-    const sections = document.querySelectorAll("section")
-    const navItems = document.querySelectorAll("header nav a")
-
-    const callback = (entries: any[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navItems.forEach((item) => {
-            if (item.getAttribute("aria-label") == entry.target.id) {
-              item.classList.add("text-yellow-500")
-            } else {
-              item.classList.remove("text-yellow-500")
-            }
-          })
-        }
-      })
+  (function () {
+    function scrollToSectionHash(hash) {
+      const id = hash.startsWith("#") ? hash.slice(1) : hash;
+      if (!id) return false;
+      const el = document.getElementById(id);
+      if (!el) return false;
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      history.replaceState(null, "", "#" + id);
+      return true;
     }
 
-    const observer = new IntersectionObserver(callback, {
-      root: null,
-      rootMargin: "0px",
-      threshold: 0.3,
-    })
+    if (!window.__navAnchorBound) {
+      window.__navAnchorBound = true;
+      document.addEventListener("click", (e) => {
+        const t = e.target;
+        if (!(t instanceof Element)) return;
+        const a = t.closest("a[data-nav-anchor]");
+        if (!a || !(a instanceof HTMLAnchorElement)) return;
+        const href = a.getAttribute("href");
+        if (!href || !href.startsWith("#")) return;
+        if (!scrollToSectionHash(href)) return;
+        e.preventDefault();
+      });
+    }
 
-    sections.forEach((section) => {
-      observer.observe(section)
-    })
+    function initActiveSectionObserver() {
+      const sections = document.querySelectorAll("section[data-section]");
+      const navLinks = document.querySelectorAll("header nav a[data-nav-anchor]");
+      if (!sections.length || !navLinks.length) return;
 
-    // Cleanup function
-    document.onvisibilitychange = () => {
-      if (document.visibilityState === "hidden") {
-        observer.disconnect()
-      } else {
-        sections.forEach((section) => {
-          observer.observe(section)
-        })
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.getAttribute("id");
+            navLinks.forEach((item) => {
+              const active = item.getAttribute("aria-label") === id;
+              item.classList.toggle("text-blue-600", active);
+              item.classList.toggle("dark:text-sky-400", active);
+              item.classList.toggle("font-semibold", active);
+            });
+          });
+        },
+        { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+      );
+
+      sections.forEach((section) => observer.observe(section));
+    }
+
+    document.addEventListener("astro:page-load", () => {
+      initActiveSectionObserver();
+      if (window.location.hash) {
+        requestAnimationFrame(() => scrollToSectionHash(window.location.hash));
       }
-    }
-  })
-</script> -->
-
+    });
+  })();
+</script>

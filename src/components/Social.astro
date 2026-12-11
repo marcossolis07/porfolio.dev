@@ -1,9 +1,35 @@
+---
+interface Props {
+  href: string;
+  download?: boolean | string;
+  variant?: "primary" | "secondary";
+  class?: string;
+  ariaLabel?: string;
+}
+
+const {
+  href,
+  download,
+  variant = "secondary",
+  class: extraClass = "",
+  ariaLabel,
+} = Astro.props;
+
+const isExternal = href.startsWith("http");
+
+const variantClasses =
+  variant === "primary"
+    ? "bg-blue-600 text-white border-blue-600 hover:bg-blue-700 hover:border-blue-700 dark:bg-sky-500 dark:text-slate-950 dark:border-sky-500 dark:hover:bg-sky-400 shadow-sm"
+    : "bg-white text-slate-800 border-slate-200 hover:border-slate-300 hover:bg-slate-100 dark:bg-slate-900/80 dark:text-slate-100 dark:border-slate-700/80 dark:hover:bg-slate-800 dark:hover:border-slate-600";
+---
+
 <a
-  {...Astro.props}
-  target="_blank"
-  rel="noopener noreferrer"
-  role="link"
-  class="inline-flex items-center justify-center gap-2 px-4 py-1 text-gray-800 transition bg-gray-100 border border-gray-300 rounded-full dark:bg-gray-800 dark:border-gray-600 dark:text-white focus-visible:ring-yellow-500/80 text-md hover:bg-gray-900 hover:border-gray-700 group max-w-fit hover:text-white focus:outline-none focus-visible:outline-none focus-visible:ring focus-visible:ring-white focus-visible:ring-offset-2 active:bg-black"
+  href={href}
+  target={isExternal ? "_blank" : undefined}
+  rel={isExternal ? "noopener noreferrer" : undefined}
+  download={download}
+  aria-label={ariaLabel}
+  class={`inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-xl border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-sky-400 dark:focus-visible:ring-offset-slate-950 ${variantClasses} ${extraClass}`}
 >
   <slot />
 </a>

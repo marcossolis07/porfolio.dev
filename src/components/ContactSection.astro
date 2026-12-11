@@ -1,41 +1,275 @@
 ---
 import MailIcon from "../icons/Mail.astro";
 import Whatsapp from "../icons/Whatsapp.astro";
-
-const email = "marcossolis023@gmail.com";
-const whatsappHref =
-  "https://api.whatsapp.com/send?phone=5493425928293&text=" +
-  encodeURIComponent("Hola Marcos, te escribo por tu portfolio.");
+import LinkedInIcon from "../icons/LinkedIn.astro";
+import DownloadIcon from "../icons/Download.astro";
+import { PROFILE } from "../data/portfolio";
 ---
 
-<h2
-  class="flex items-center mb-6 text-3xl font-semibold gap-x-3 text-blue-600 dark:text-white"
+<div
+  class="rounded-3xl border border-slate-200/90 bg-white/85 p-6 sm:p-8 shadow-sm dark:border-slate-800/90 dark:bg-slate-900/70"
 >
-  <MailIcon class="size-8 shrink-0" />
-  Comunicate conmigo
-</h2>
-<p class="mb-8 max-w-2xl text-gray-700 dark:text-gray-300 text-pretty">
-  Escribime si querés encargar un proyecto web (sitio, ecommerce, sistema con panel de
-  administración o algo a medida) o si representás a una empresa y buscás sumar un desarrollador
-  al equipo: también evalúo propuestas en relación de dependencia, contrato o modalidad híbrida,
-  no solo encargos puntuales de sitio. Elegí WhatsApp o mail abajo; leo todo y respondo en
-  cuanto pueda.
-</p>
-<div class="flex flex-col gap-4 sm:flex-row sm:flex-wrap">
-  <a
-    href={whatsappHref}
-    target="_blank"
-    rel="noopener noreferrer"
-    class="inline-flex items-center justify-center gap-2 px-5 py-3 text-base font-medium text-gray-900 transition bg-gray-100 border border-gray-300 rounded-xl dark:bg-gray-800 dark:border-gray-600 dark:text-white hover:bg-gray-900 hover:border-gray-700 hover:text-white dark:hover:bg-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-yellow-500/80 dark:focus-visible:ring-offset-gray-900"
-  >
-    <Whatsapp class="size-5 shrink-0" />
-    WhatsApp
-  </a>
-  <a
-    href={`mailto:${email}`}
-    class="inline-flex items-center justify-center gap-2 px-5 py-3 text-base font-medium text-gray-900 transition bg-gray-100 border border-gray-300 rounded-xl dark:bg-gray-800 dark:border-gray-600 dark:text-white hover:bg-gray-900 hover:border-gray-700 hover:text-white dark:hover:bg-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-yellow-500/80 dark:focus-visible:ring-offset-gray-900"
-  >
-    <MailIcon class="size-5 shrink-0" />
-    {email}
-  </a>
+  <div class="grid gap-8 lg:grid-cols-12 lg:items-start">
+    <!-- Columna izquierda: 2 caminos + canales directos -->
+    <div class="lg:col-span-5 space-y-6">
+      <div>
+        <div class="flex items-center gap-2.5 text-blue-600 dark:text-sky-400">
+          <MailIcon class="size-5 shrink-0" />
+          <span class="text-xs font-semibold uppercase tracking-wider">Contacto</span>
+        </div>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+          ¿Trabajamos juntos?
+        </h2>
+        <p class="mt-2.5 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300 text-pretty">
+          Elegí el canal que te quede más cómodo o dejame tu mensaje en el formulario.
+        </p>
+      </div>
+
+      <div class="grid gap-3">
+        <div class="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-slate-800/50">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">
+            Equipos tech y empresas
+          </h3>
+          <p class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+            Disponible para sumarme full-time (remoto o híbrido) a equipos de producto y desarrollo.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-slate-800/50">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">
+            Proyectos freelance
+          </h3>
+          <p class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+            Desarrollo y mantenimiento mensual de webs, sistemas de reservas, ecommerce y paneles admin.
+          </p>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex flex-wrap gap-2.5">
+          <a
+            href={PROFILE.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+          >
+            <Whatsapp class="size-4 shrink-0" />
+            WhatsApp
+          </a>
+
+          <a
+            href={PROFILE.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+          >
+            <LinkedInIcon class="size-4 shrink-0" />
+            LinkedIn
+          </a>
+
+          <a
+            href={PROFILE.resumeUrl}
+            download="SolisMarcos_FullStack_2026.pdf"
+            class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+          >
+            <DownloadIcon class="size-4 shrink-0" />
+            CV (PDF)
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-1 text-sm">
+          <a
+            href={`mailto:${PROFILE.email}`}
+            class="font-medium text-slate-700 hover:text-blue-600 dark:text-slate-300 dark:hover:text-sky-400 transition"
+          >
+            {PROFILE.email}
+          </a>
+          <button
+            id="copy-email-btn"
+            type="button"
+            data-email={PROFILE.email}
+            class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+          >
+            Copiar
+          </button>
+        </div>
+
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          {PROFILE.location} · Respuesta habitual en menos de 24 hs
+        </p>
+      </div>
+    </div>
+
+    <!-- Columna derecha: Formulario Netlify Forms -->
+    <div class="lg:col-span-7">
+      <form
+        id="contact-form"
+        name="contacto"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        class="space-y-4 rounded-2xl border border-slate-200/90 bg-slate-50/70 p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-950/50"
+      >
+        <input type="hidden" name="form-name" value="contacto" />
+        <p class="hidden">
+          <label>
+            No completar si sos humano: <input name="bot-field" />
+          </label>
+        </p>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label
+              for="contact-name"
+              class="block text-xs font-semibold uppercase tracking-wide text-slate-700 dark:text-slate-300 mb-1.5"
+            >
+              Nombre
+            </label>
+            <input
+              id="contact-name"
+              name="nombre"
+              type="text"
+              required
+              placeholder="Tu nombre o empresa"
+              class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-sky-400 dark:focus:ring-sky-400/20"
+            />
+          </div>
+
+          <div>
+            <label
+              for="contact-email"
+              class="block text-xs font-semibold uppercase tracking-wide text-slate-700 dark:text-slate-300 mb-1.5"
+            >
+              Email
+            </label>
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              required
+              placeholder="tu@email.com"
+              class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-sky-400 dark:focus:ring-sky-400/20"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label
+            for="contact-reason"
+            class="block text-xs font-semibold uppercase tracking-wide text-slate-700 dark:text-slate-300 mb-1.5"
+          >
+            Motivo
+          </label>
+          <select
+            id="contact-reason"
+            name="motivo"
+            class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:focus:border-sky-400 dark:focus:ring-sky-400/20"
+          >
+            <option value="Propuesta laboral / Equipo tech">Propuesta laboral / Equipo tech</option>
+            <option value="Proyecto web freelance">Proyecto web freelance</option>
+            <option value="Consulta general">Consulta general</option>
+          </select>
+        </div>
+
+        <div>
+          <label
+            for="contact-message"
+            class="block text-xs font-semibold uppercase tracking-wide text-slate-700 dark:text-slate-300 mb-1.5"
+          >
+            Mensaje
+          </label>
+          <textarea
+            id="contact-message"
+            name="mensaje"
+            rows="4"
+            required
+            placeholder="Contame brevemente sobre el puesto o el proyecto que querés desarrollar..."
+            class="w-full resize-y rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-sky-400 dark:focus:ring-sky-400/20"
+          ></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <button
+            id="contact-submit-btn"
+            type="submit"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-60 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+          >
+            Enviar mensaje
+          </button>
+
+          <p id="contact-form-status" class="hidden text-xs font-medium" role="status"></p>
+        </div>
+      </form>
+    </div>
+  </div>
 </div>
+
+<script>
+  function initContactSection() {
+    const copyBtn = document.getElementById("copy-email-btn");
+    if (copyBtn && copyBtn.dataset.bound !== "true") {
+      copyBtn.dataset.bound = "true";
+      copyBtn.addEventListener("click", async () => {
+        const email = copyBtn.getAttribute("data-email");
+        if (!email) return;
+        try {
+          await navigator.clipboard.writeText(email);
+          const original = copyBtn.textContent;
+          copyBtn.textContent = "¡Copiado!";
+          setTimeout(() => {
+            copyBtn.textContent = original;
+          }, 2000);
+        } catch {
+          window.location.href = `mailto:${email}`;
+        }
+      });
+    }
+
+    const form = document.getElementById("contact-form") as HTMLFormElement | null;
+    const statusEl = document.getElementById("contact-form-status");
+    const submitBtn = document.getElementById("contact-submit-btn") as HTMLButtonElement | null;
+
+    if (form && form.dataset.bound !== "true") {
+      form.dataset.bound = "true";
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!statusEl || !submitBtn) return;
+
+        submitBtn.disabled = true;
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = "Enviando...";
+        statusEl.className = "hidden text-xs font-medium";
+
+        try {
+          const data = new FormData(form);
+          const body = new URLSearchParams();
+          data.forEach((value, key) => {
+            body.append(key, String(value));
+          });
+
+          const res = await fetch("/", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: body.toString(),
+          });
+
+          if (!res.ok) throw new Error("Network error");
+
+          form.reset();
+          statusEl.textContent = "¡Mensaje enviado! Te respondo a la brevedad.";
+          statusEl.className = "text-xs font-medium text-emerald-700 dark:text-emerald-400";
+        } catch {
+          statusEl.textContent =
+            "No se pudo enviar desde este entorno. Escribime por WhatsApp o email.";
+          statusEl.className = "text-xs font-medium text-amber-700 dark:text-amber-400";
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+      });
+    }
+  }
+
+  initContactSection();
+  document.addEventListener("astro:page-load", initContactSection);
+</script>

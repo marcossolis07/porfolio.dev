@@ -19,6 +19,16 @@ import Linux from "../icons/Linux.astro";
 import Docker from "../icons/Docker.astro";
 import WordPress from "../icons/WordPress.astro";
 import Cursor from "../icons/Cursor.astro";
+import AstroIcon from "../icons/AstroIcon.astro";
+import SpringBoot from "../icons/SpringBoot.astro";
+import ShieldAuth from "../icons/ShieldAuth.astro";
+import Zod from "../icons/Zod.astro";
+import Drizzle from "../icons/Drizzle.astro";
+import Turso from "../icons/Turso.astro";
+import Vitest from "../icons/Vitest.astro";
+import Playwright from "../icons/Playwright.astro";
+import Turborepo from "../icons/Turborepo.astro";
+import { SKILL_GROUPS } from "../data/portfolio";
 
 const SKILLS_ICONS: Record<string, any> = {
   HTML,
@@ -40,147 +50,54 @@ const SKILLS_ICONS: Record<string, any> = {
   Linux,
   Docker,
   WordPress,
-  "Herramientas IA": Cursor,
-};
-
-const skills = [
-  "HTML",
-  "CSS",
-  "JavaScript",
-  "React",
-  "Next.js",
-  "Tailwind",
-  "Node.js",
-  "Java",
-  "Express",
-  "PHP",
-  "MySQL",
-  "MongoDB",
-  "PostgreSQL",
-  "GitHub",
-  "Git",
-  "Linux",
-  "Docker",
-  "WordPress",
-  "TypeScript",
-  "Herramientas IA",
-];
-
-const iconKeyBySkill: Record<string, string> = {
-  "Next.js": "Next",
-  "Node.js": "Node",
-};
-
-const skillTitles: Record<string, string> = {
-  "Herramientas IA": "Cursor, OpenCode y Codex en el flujo de desarrollo",
+  Cursor,
+  Astro: AstroIcon,
+  SpringBoot,
+  ShieldAuth,
+  Zod,
+  Drizzle,
+  Turso,
+  Vitest,
+  Playwright,
+  Turborepo,
 };
 ---
 
-<ul class="skills-grid">
+<div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
   {
-    skills.map((name) => {
-      const iconKey = iconKeyBySkill[name] ?? name;
-      const Icon = SKILLS_ICONS[iconKey];
+    SKILL_GROUPS.map((group) => (
+      <section class="rounded-2xl border border-slate-200/90 bg-white/80 p-5 shadow-sm dark:border-slate-800/90 dark:bg-slate-900/60">
+        <header class="mb-4">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">
+            {group.title}
+          </h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            {group.subtitle}
+          </p>
+        </header>
 
-      return (
-        <li class="skill-card" title={skillTitles[name]}>
-          <span class="skill-icon" aria-hidden="true">
-            {Icon && <Icon class="size-5" />}
-          </span>
-          <span class="skill-name">{name}</span>
-        </li>
-      );
-    })
+        <ul class="flex flex-wrap gap-2">
+          {group.items.map((item) => {
+            const Icon = item.iconKey ? SKILLS_ICONS[item.iconKey] : null;
+            return (
+              <li
+                title={item.title}
+                class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/90 px-3 py-1.5 text-sm font-medium text-slate-800 transition hover:border-blue-300 dark:border-slate-700/80 dark:bg-slate-800/70 dark:text-slate-100 dark:hover:border-sky-500/40"
+              >
+                {Icon && (
+                  <span
+                    aria-hidden="true"
+                    class="inline-flex size-5 shrink-0 items-center justify-center rounded-md bg-white text-slate-900 p-0.5 shadow-sm"
+                  >
+                    <Icon class="size-4" />
+                  </span>
+                )}
+                <span>{item.name}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))
   }
-</ul>
-
-<style>
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
-    width: 100%;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  @media (min-width: 640px) {
-    .skills-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 768px) {
-    .skills-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-
-  .skill-card {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    padding: 0.75rem 0.875rem;
-    border-radius: 0.875rem;
-    border: 1px solid rgba(209, 213, 219, 0.9);
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.92) 0%,
-      rgba(249, 250, 251, 0.92) 100%
-    );
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
-    color: #1f2937;
-    font-size: 0.875rem;
-    font-weight: 500;
-    transition:
-      transform 0.2s ease,
-      border-color 0.2s ease,
-      box-shadow 0.2s ease;
-  }
-
-  .skill-card:hover {
-    transform: translateY(-2px);
-    border-color: rgba(37, 99, 235, 0.35);
-    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.08);
-  }
-
-  .skill-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 0.625rem;
-    background: rgba(255, 255, 255, 0.96);
-    border: 1px solid rgba(229, 231, 235, 0.95);
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8);
-  }
-
-  .skill-name {
-    line-height: 1.2;
-  }
-
-  :global(html.dark) .skill-card {
-    border-color: rgba(75, 85, 99, 0.85);
-    background: linear-gradient(
-      180deg,
-      rgba(31, 41, 55, 0.92) 0%,
-      rgba(17, 24, 39, 0.92) 100%
-    );
-    color: rgba(243, 244, 246, 0.95);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-  }
-
-  :global(html.dark) .skill-card:hover {
-    border-color: rgba(234, 179, 8, 0.45);
-    box-shadow: 0 8px 20px rgba(234, 179, 8, 0.1);
-  }
-
-  :global(html.dark) .skill-icon {
-    background: rgba(255, 255, 255, 0.97);
-    border-color: rgba(209, 213, 219, 0.45);
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9);
-  }
-</style>
+</div>

@@ -3,34 +3,50 @@ import SunIcon from "../icons/Sun.astro";
 import MoonIcon from "../icons/Moon.astro";
 import SystemIcon from "../icons/System.astro";
 
-const THEMES = ["Light", "Dark", "System"];
+const THEMES = [
+  { id: "light", label: "Claro" },
+  { id: "dark", label: "Oscuro" },
+  { id: "system", label: "Sistema" },
+];
 ---
 
-<div class="relative ml-1 mr-1">
+<div class="relative">
   <button
     id="theme-toggle-btn"
-    class="appearance-none border-none flex hover:scale-125 transition"
+    type="button"
+    aria-haspopup="menu"
+    aria-expanded="false"
+    class="appearance-none border-none flex items-center justify-center p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition"
   >
-    <span class="sr-only">Elige el tema</span>
-    <SunIcon id="light" class="theme-toggle-icon size-5 transition-all" />
+    <span class="sr-only">Cambiar tema</span>
+    <SunIcon id="light" class="theme-toggle-icon size-4 sm:size-5 transition-transform" />
     <MoonIcon
       id="dark"
-      class="theme-toggle-icon absolute size-5 transition-all"
+      class="theme-toggle-icon absolute size-4 sm:size-5 transition-transform"
     />
     <SystemIcon
       id="system"
-      class="theme-toggle-icon absolute size-5 transition-all"
+      class="theme-toggle-icon absolute size-4 sm:size-5 transition-transform"
     />
   </button>
+
   <div
     id="themes-menu"
-    class="absolute hidden scale-80 top-8 right-0 text-sm p-1 min-w-[8rem] rounded-md border border-gray-100 bg-white/90 dark:bg-gray-900/90 dark:border-gray-500/20 shadow-[0_3px_10px_rgb(0,0,0,0.2)] backdrop-blur-md"
+    role="menu"
+    class="hidden absolute top-10 right-0 text-xs sm:text-sm p-1 min-w-[7.5rem] rounded-xl border border-slate-200 bg-white/95 dark:bg-slate-900/95 dark:border-slate-700/80 shadow-lg backdrop-blur-md"
   >
-    <ul>
+    <ul class="space-y-0.5">
       {
         THEMES.map((theme) => (
-          <li class="themes-menu-option px-2 py-1.5 cursor-default hover:bg-neutral-400/40 dark:hover:bg-gray-500/50 rounded-sm">
-            {theme}
+          <li>
+            <button
+              type="button"
+              role="menuitem"
+              data-theme-value={theme.id}
+              class="themes-menu-option w-full text-left px-2.5 py-1.5 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            >
+              {theme.label}
+            </button>
           </li>
         ))
       }
@@ -40,16 +56,15 @@ const THEMES = ["Light", "Dark", "System"];
 
 <style>
   #themes-menu.open {
-    display: inline;
-    animation: scale-up-center 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    display: block;
+    animation: scale-up-center 0.14s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
   }
 
   @keyframes scale-up-center {
     from {
-      transform: scale(0.8);
+      transform: scale(0.92);
       opacity: 0;
     }
-
     to {
       transform: scale(1);
       opacity: 1;
@@ -58,58 +73,77 @@ const THEMES = ["Light", "Dark", "System"];
 </style>
 
 <script is:inline>
-  let remove = null;
-  const matchMedia = window.matchMedia("(prefers-color-scheme: dark)");
-  const themesMenu = document.getElementById("themes-menu");
+  (function () {
+    const matchMedia = window.matchMedia("(prefers-color-scheme: dark)");
 
-  const getThemePreference = () => {
-    if (typeof localStorage !== "undefined") {
-      return localStorage.getItem("theme") ?? "system";
-    }
-
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-  };
-
-  const updateIcon = (themePreference) => {
-    document.querySelectorAll(".theme-toggle-icon").forEach((element) => {
-      element.style.scale = element.id === themePreference ? "1" : "0";
-    });
-  };
-
-  const updateTheme = () => {
-    if (remove != null) {
-      remove();
-    }
-    matchMedia.addEventListener("change", updateTheme);
-    remove = () => {
-      matchMedia.removeEventListener("change", updateTheme);
+    const getThemePreference = () => {
+      if (typeof localStorage !== "undefined") {
+        return localStorage.getItem("theme") ?? "system";
+      }
+      return "system";
     };
 
-    const themePreference = getThemePreference();
-    const isDark =
-      themePreference === "dark" ||
-      (themePreference === "system" && matchMedia.matches);
+    const updateIcon = (themePreference) => {
+      document.querySelectorAll(".theme-toggle-icon").forEach((element) => {
+        element.style.scale = element.id === themePreference ? "1" : "0";
+      });
+    };
 
-    updateIcon(themePreference);
-    document.documentElement.classList[isDark ? "add" : "remove"]("dark");
-  };
+    const updateTheme = () => {
+      const themePreference = getThemePreference();
+      const isDark =
+        themePreference === "dark" ||
+        (themePreference === "system" && matchMedia.matches);
+      updateIcon(themePreference);
+      document.documentElement.classList.toggle("dark", isDark);
+    };
 
-  updateTheme();
+    function bindThemeControls() {
+      const btn = document.getElementById("theme-toggle-btn");
+      const menu = document.getElementById("themes-menu");
+      if (!btn || !menu) return;
 
-  document.addEventListener("click", () => themesMenu.classList.remove("open"));
-
-  document.getElementById("theme-toggle-btn").addEventListener("click", (e) => {
-    e.stopPropagation();
-    const isClosed = !themesMenu.classList.contains("open");
-    themesMenu.classList[isClosed ? "add" : "remove"]("open");
-  });
-
-  document.querySelectorAll(".themes-menu-option").forEach((element) => {
-    element.addEventListener("click", (e) => {
-      localStorage.setItem("theme", e.target.innerText.toLowerCase().trim());
       updateTheme();
-    });
-  });
+
+      if (btn.dataset.bound === "true") return;
+      btn.dataset.bound = "true";
+
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = menu.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      document.querySelectorAll(".themes-menu-option").forEach((element) => {
+        element.addEventListener("click", () => {
+          const val = element.getAttribute("data-theme-value") || "system";
+          localStorage.setItem("theme", val);
+          updateTheme();
+          menu.classList.remove("open");
+          btn.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+
+    if (!window.__themeGlobalBound) {
+      window.__themeGlobalBound = true;
+      matchMedia.addEventListener("change", updateTheme);
+      document.addEventListener("click", () => {
+        const menu = document.getElementById("themes-menu");
+        const btn = document.getElementById("theme-toggle-btn");
+        if (menu) menu.classList.remove("open");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        const menu = document.getElementById("themes-menu");
+        const btn = document.getElementById("theme-toggle-btn");
+        if (menu) menu.classList.remove("open");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      });
+    }
+
+    bindThemeControls();
+    document.addEventListener("astro:page-load", bindThemeControls);
+  })();
 </script>

@@ -1,49 +1,66 @@
 ---
-const currentYear = new Date().getFullYear();
 import Whatsapp from "../icons/Whatsapp.astro";
 import LinkedInIcon from "../icons/LinkedIn.astro";
 import GitHubIcon from "../icons/GitHub.astro";
+import { PROFILE } from "../data/portfolio";
+
+const currentYear = new Date().getFullYear();
 ---
 
 <footer
-  class="opacity-80 m-4 mt-16 w-full mx-auto container lg:max-w-4xl md:max-w-2xl mb-10 flex justify-center"
+  class="mt-20 border-t border-slate-200/80 dark:border-slate-800/80 w-full"
 >
   <div
-    class="rounded-lg w-full max-w-screen-xl mx-auto md:flex md:items-center md:justify-between py-4"
+    class="mx-auto max-w-5xl px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600 dark:text-slate-400"
   >
-    <span class="text-sm sm:text-center text-gray-600 dark:text-zinc-200/90"
-      >© {currentYear}
-      <a href="https://github.com/marcossolis07" class="hover:underline text-gray-800 dark:text-inherit"
-        >marcossolis</a
-      >. Casi todos los derechos reservados
-    </span>
-    <ul
-      class="flex flex-wrap items-center mt-3 text-sm font-medium text-gray-700 dark:text-white/90 sm:mt-0"
-    >
+    <p>
+      © {currentYear}{" "}
       <a
+        href={PROFILE.githubUrl}
         target="_blank"
-        aria-label="Link para entrar a contacto via whatsapp"
-        href="https://api.whatsapp.com/send?phone=5493425928293"
-        class="me-4 md:me-6"
+        rel="noopener noreferrer"
+        class="font-medium text-slate-800 hover:text-blue-600 dark:text-slate-200 dark:hover:text-sky-400 transition"
       >
-        <Whatsapp class="size-4 md:size-6" />
+        {PROFILE.name}
       </a>
-      <a
-        target="_blank"
-        aria-label="Link para entrar al perfil de LinkedIn"
-        href="https://www.linkedin.com/in/marcos-solis-512862283/"
-        class="me-4 md:me-6"
-      >
-        <LinkedInIcon class="size-4 md:size-6" />
-      </a>
-      <a
-        target="_blank"
-        aria-label="Link para entrar al perfil de GitHub"
-        href="https://github.com/marcossolis07"
-        class="me-2 md:me-4"
-      >
-        <GitHubIcon class="size-4 md:size-6" />
-      </a>
+      {" · "}
+      {PROFILE.location}
+    </p>
+
+    <ul class="flex items-center gap-4">
+      <li>
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp"
+          href={PROFILE.whatsappUrl}
+          class="text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-sky-400 transition"
+        >
+          <Whatsapp class="size-5" />
+        </a>
+      </li>
+      <li>
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          href={PROFILE.linkedinUrl}
+          class="text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-sky-400 transition"
+        >
+          <LinkedInIcon class="size-5" />
+        </a>
+      </li>
+      <li>
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+          href={PROFILE.githubUrl}
+          class="text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-sky-400 transition"
+        >
+          <GitHubIcon class="size-5" />
+        </a>
+      </li>
     </ul>
   </div>
 </footer>

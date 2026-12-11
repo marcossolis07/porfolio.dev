@@ -1,113 +1,107 @@
 ---
-import '@fontsource-variable/onest';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { ViewTransitions } from 'astro:transitions';
+import "@fontsource-variable/onest";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { ViewTransitions } from "astro:transitions";
+import { PROFILE } from "../data/portfolio";
 
 interface Props {
-	title: string;
-	description: string;
+  title: string;
+  description: string;
 }
 
 const { description, title } = Astro.props;
+const canonicalUrl = PROFILE.portfolioUrl;
+const ogImageUrl = new URL("/img/marcos-foto-1.jpg", canonicalUrl).toString();
 ---
 
 <!doctype html>
 <html lang="es">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="description" content={description} />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/img/logoms.png" />
-		<meta name="generator" content={Astro.generator} />
-		<title>{title}</title>
-		<ViewTransitions />
-	</head>
-	
-	<body class="relative bg-white text-gray-900 dark:bg-transparent dark:text-white">
-		<!-- Fondo light: gradiente blanco/violeta -->
-		<div class="absolute inset-0 -z-10 h-full w-full bg-white dark:hidden [background:radial-gradient(125%_125%_at_50%_10%,#fff_40%,#63e_100%)]" aria-hidden="true"></div>
-		<!-- Fondo dark: gradiente negro/violeta -->
-		<div
-		  class="absolute inset-0 -z-10 h-full w-full items-center px-5 py-24 hidden dark:block [background:radial-gradient(125%_125%_at_50%_10%,#000_40%,#63e_100%)]"
-		  aria-hidden="true"
-		></div>
-		<Header />
-		<slot />
-		<Footer />
-		<style is:global>
-		  :root {
-			color-scheme: light dark;
-		  }
-	
-		  html {
-			font-family: "Onest Variable", system-ui, sans-serif;
-			scroll-behavior: smooth;
-		  }
-	
-		  body {
-			display: flex;
-			flex-direction: column;
-			min-height: 100vh;
-			overscroll-behavior: none;
-		  }
-	
-		  html:not(.dark) body {
-			color: rgb(17, 24, 39);
-			background-color: #fff;
-		  }
-	
-		  html.dark body {
-			color: rgba(255, 255, 255, 0.9);
-		  }
-	
-		  @media (prefers-reduced-motion: reduce) {
-			html {
-			  scroll-behavior: auto;
-			}
-		  }
-	
-		  #header-nav {
-			animation: blur linear both 0.5s;
-			animation-timeline: scroll();
-			animation-range: 0 500px;
-		  }
-	
-		  @keyframes blur {
-			to {
-			  backdrop-filter: blur(20px);
-			  border-width: 1px;
-			  border-color: rgba(0, 0, 0, 0.1);
-			  padding: 0.25rem 0.75rem;
-			  display: flex;
-			  flex-direction: row;
-			  align-items: center;
-			  background-color: rgba(255, 255, 255, 0.85);
-			  border-radius: 9999px;
-			}
-		  }
-	
-		  html.dark nav {
-			animation-name: blur-dark;
-		  }
-	
-		  @keyframes blur-dark {
-			to {
-			  box-shadow:
-				  0px 5px 50px -5px rgba(0, 0, 0, 0.1),
-				  0px 0px 0 1px rgba(0, 0, 0, 0.3);
-			  background: rgba(0, 0, 0, 0.3);
-			  backdrop-filter: blur(20px);
-			  border-width: 1px;
-			  border-color: rgba(0, 0, 0);
-			  padding: 0.25rem 0.75rem;
-			  display: flex;
-			  flex-direction: row;
-			  align-items: center;
-			  background-color: rgba(0, 0, 0, 0.3);
-			  border-radius: 9999px;
-			}
-		  }
-		</style>
-	  </body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/png" href="/img/logoms.png" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <meta name="generator" content={Astro.generator} />
+    <ViewTransitions />
+
+    <script is:inline>
+      (function () {
+        const applyInitialTheme = () => {
+          const pref =
+            typeof localStorage !== "undefined"
+              ? localStorage.getItem("theme") ?? "system"
+              : "system";
+          const isDark =
+            pref === "dark" ||
+            (pref === "system" &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.classList.toggle("dark", isDark);
+        };
+        applyInitialTheme();
+        document.addEventListener("astro:after-swap", applyInitialTheme);
+      })();
+    </script>
+  </head>
+
+  <body
+    class="relative min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased selection:bg-blue-600/15 selection:text-blue-900 dark:bg-[#090d16] dark:text-slate-100 dark:selection:bg-sky-400/20 dark:selection:text-sky-200"
+  >
+    <!-- Fondo ambiental sutil light -->
+    <div
+      class="pointer-events-none fixed inset-0 -z-10 dark:hidden bg-[radial-gradient(ellipse_80%_50%_at_50%_-15%,rgba(37,99,235,0.10),transparent_70%)]"
+      aria-hidden="true"
+    >
+    </div>
+    <!-- Fondo ambiental sutil dark -->
+    <div
+      class="pointer-events-none fixed inset-0 -z-10 hidden dark:block bg-[radial-gradient(ellipse_80%_50%_at_50%_-15%,rgba(56,189,248,0.14),transparent_70%)]"
+      aria-hidden="true"
+    >
+    </div>
+
+    <Header />
+    <div class="flex-1 overflow-x-clip">
+      <slot />
+    </div>
+    <Footer />
+
+    <style is:global>
+      :root {
+        color-scheme: light dark;
+      }
+
+      html {
+        font-family: "Onest Variable", system-ui, -apple-system, sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        overscroll-behavior-y: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </body>
 </html>

@@ -1,232 +1,424 @@
 ---
-import NextJS from "../icons/Next.astro";
-import Tailwind from "../icons/Tailwind.astro";
 import Link from "../icons/Link.astro";
 import LinkButton from "./LinkButton.astro";
-
-const TAGS = {
-  NEXT: {
-    name: "Next.js",
-    class: "bg-black text-white",
-    icon: NextJS,
-  },
-  TAILWIND: {
-    name: "Tailwind CSS",
-    class: "bg-[#003159] text-white",
-    icon: Tailwind,
-  },
-};
-
-type ProjectEntry = {
-  title: string;
-  description: string;
-  link?: string;
-  linkLabel?: string;
-  productLink?: string;
-  productLabel?: string;
-  image?: string;
-  images?: string[];
-  tags: (typeof TAGS)[keyof typeof TAGS][];
-};
-
-const PROJECTS: ProjectEntry[] = [
-  {
-    title: "Sistema de gestión para concesionarias (Capital Motor)",
-    description:
-      "Producto reutilizable que vendemos como agencia: sitio público (catálogo, contacto) y " +
-      "panel de administración para stock, finanzas, seguimiento comercial y operación diaria. " +
-      "En producción con clientes de referencia como TL Autos y GL Autos. " +
-      "Las capturas son de un despliegue real: la identidad gráfica y el contenido visual " +
-      "de cada concesionaria queda definida por el cliente, no un único pack de diseño fijo. " +
-      "En la página de producto podés ver el relato, la oferta y videos del panel.",
-    link: "https://tlautos.com.ar/",
-    linkLabel: "Ejemplo en producción (TL Autos)",
-    productLink: "https://capitalmotors.com.ar/",
-    productLabel: "Página de producto y demos",
-    images: [
-      "/img/projects/tlautos-landing.png",
-      "/img/projects/tlautos-admin.png",
-    ],
-    tags: [TAGS.NEXT, TAGS.TAILWIND],
-  },
-  {
-    title: "El Rincón de Norma — Ecommerce",
-    description:
-      "Ecommerce con catálogo, carrito y flujo de compra para el cliente final, y " +
-      "panel de administración para productos, pedidos y operación de la tienda. " +
-      "Proyecto entregado a cliente: mismas ideas que en otros productos a medida (control " +
-      "de contenido sin depender siempre de un desarrollador).",
-    link: "https://www.elrincondenorma.com/",
-    linkLabel: "Web",
-    images: [
-      "/img/projects/el-rincon-norma-tienda.png",
-      "/img/projects/el-rincon-norma-admin.png",
-    ],
-    tags: [TAGS.NEXT, TAGS.TAILWIND],
-  },
-  {
-    title: "Mercedes Nails Studio",
-    description:
-      "Sitio para estudio de manicura: landing con servicios, reservas y presencia " +
-      "de marca, y panel de administración para turnos, horarios y notificaciones. " +
-      "Proyecto para cliente en producción.",
-    link: "https://www.mercedes-nails.com/",
-    linkLabel: "Web",
-    images: [
-      "/img/projects/mercedes-nails-landing.png",
-      "/img/projects/mercedes-nails-admin.png",
-    ],
-    tags: [TAGS.NEXT, TAGS.TAILWIND],
-  },
-  {
-    title: "Psicopedagogos Santa Fe",
-    description:
-      "Aplicación web para el Colegio de Profesionales de la Psicopedagogía de la provincia " +
-      "de Santa Fe (Argentina). Centraliza novedades, eventos, información administrativa y " +
-      "capacitaciones para asociados y público. Proyecto institucional en producción.",
-    link: "https://psicopedagogossantafe.org/",
-    linkLabel: "Web",
-    image: "/img/projects/psicopedagogia.webp",
-    tags: [TAGS.NEXT, TAGS.TAILWIND],
-  },
-  {
-    title: "Amigo Peludo",
-    description:
-      "Proyecto personal (no comercial / no vendido): plataforma para difundir adopción, " +
-      "rescue y búsqueda de mascotas, con publicación de anuncios y búsqueda de " +
-      "animales perdidos o encontrados. Lo mantengo como experiencia y aporte a un tema " +
-      "que me interesa.",
-    link: "https://www.amigopeludo.website/",
-    linkLabel: "Web",
-    image: "/img/projects/amigo-peludo.webp",
-    tags: [TAGS.NEXT, TAGS.TAILWIND],
-  },
-];
+import { PROJECTS } from "../data/portfolio";
 ---
 
-<div class="flex flex-col gap-y-16">
+<div class="mt-8 flex flex-col gap-y-10">
   {
-    PROJECTS.map((project) => {
-      const images = "images" in project && Array.isArray(project.images) ? project.images : [project.image!];
-      const isCarousel = images.length > 1;
-      const slug = project.title.replace(/\s+/g, "-").toLowerCase();
+    PROJECTS.map((project, projectIdx) => {
+      const media = project.images;
+      const isCarousel = media.length > 1;
+      const slug = `project-${projectIdx}`;
       const webLabel = project.linkLabel ?? "Web";
       return (
-      <article class="flex flex-col space-x-0 space-y-8 group md:flex-row md:space-x-8 md:space-y-0">
-        <div class="w-full md:w-1/2">
-          <div class="relative flex flex-col items-center col-span-6 row-span-5 gap-8 transition duration-500 ease-in-out transform shadow-xl overflow-clip rounded-xl sm:rounded-xl md:group-hover:-translate-y-1 md:group-hover:shadow-2xl lg:border lg:border-gray-200 lg:hover:border-gray-300 lg:hover:bg-gray-100/50 dark:border-gray-800 dark:hover:border-gray-700 dark:hover:bg-gray-800/50">
+        <article class="group grid gap-6 lg:grid-cols-12 lg:items-center rounded-2xl border border-slate-200/90 bg-white/85 p-4 sm:p-6 shadow-sm transition hover:border-slate-300 hover:shadow-md dark:border-slate-800/90 dark:bg-slate-900/60 dark:hover:border-slate-700">
+          <div class="lg:col-span-7 min-w-0">
             {isCarousel ? (
               <div class="carousel w-full" data-carousel={slug}>
-                <div class="relative w-full h-56 overflow-hidden rounded-xl">
-                  {images.map((src, i) => (
+                <div class="relative w-full aspect-video overflow-hidden rounded-xl border border-slate-200/90 bg-slate-100 shadow-sm dark:border-slate-700/80 dark:bg-slate-950">
+                  {media.map((item, i) => (
                     <div
-                      class={`carousel-slide absolute inset-0 transition-opacity duration-300 ${i === 0 ? "opacity-100 z-10" : "opacity-0 z-0"}`}
+                      class={`carousel-slide absolute inset-0 transition-opacity duration-300 ${
+                        i === 0 ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
+                      } ${item.bgClass ?? ""}`}
                       data-slide={i}
+                      data-label={item.label}
                       aria-hidden={i !== 0}
                     >
-                      <img
-                        alt={`${project.title} - captura ${i + 1}`}
-                        class="object-cover object-top w-full h-full md:scale-110 md:group-hover:scale-105 transition duration-500"
-                        loading={i === 0 ? "lazy" : "lazy"}
-                        src={src}
-                      />
+                      {item.type === "video" ? (
+                        <video
+                          class="h-full w-full object-cover object-center"
+                          autoplay
+                          muted
+                          loop
+                          playsinline
+                          preload="metadata"
+                          poster={item.poster}
+                          aria-label={`${project.title} — ${item.label}`}
+                        >
+                          <source src={item.src} type="video/mp4" />
+                        </video>
+                      ) : (
+                        <button
+                          type="button"
+                          class="open-image-modal relative block h-full w-full cursor-zoom-in focus:outline-none"
+                          data-img-src={item.src}
+                          data-img-title={`${project.title} — ${item.label}`}
+                          aria-label={`Ampliar imagen: ${project.title} — ${item.label}`}
+                        >
+                          <img
+                            alt={`${project.title} — ${item.label}`}
+                            class={`h-full w-full ${
+                              item.fit === "contain"
+                                ? "object-contain object-center"
+                                : "object-cover object-top"
+                            }`}
+                            loading="lazy"
+                            src={item.src}
+                          />
+                        </button>
+                      )}
                     </div>
                   ))}
                 </div>
-                <div class="flex items-center justify-center gap-2 mt-2">
-                  <button
-                    type="button"
-                    class="carousel-prev rounded-full p-1.5 text-gray-600 hover:text-gray-800 hover:bg-gray-200 dark:text-gray-400 dark:hover:text-gray-200 dark:hover:bg-gray-700/50 transition"
-                    aria-label="Imagen anterior"
-                    data-carousel={slug}
-                  >
-                    <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
-                  </button>
-                  {images.map((_, i) => (
+                <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-1">
+                  <span class="carousel-caption text-xs font-medium text-slate-500 dark:text-slate-400">
+                    {media[0].label}
+                  </span>
+
+                  <div class="flex items-center gap-1.5">
                     <button
                       type="button"
-                      class={`carousel-dot h-2 w-2 rounded-full transition ${i === 0 ? "bg-gray-600 dark:bg-gray-400" : "bg-gray-400 dark:bg-gray-600 hover:bg-gray-500 dark:hover:bg-gray-500"}`}
-                      aria-label={`Ir a imagen ${i + 1}`}
-                      data-carousel={slug}
-                      data-index={i}
-                    />
-                  ))}
-                  <button
-                    type="button"
-                    class="carousel-next rounded-full p-1.5 text-gray-600 hover:text-gray-800 hover:bg-gray-200 dark:text-gray-400 dark:hover:text-gray-200 dark:hover:bg-gray-700/50 transition"
-                    aria-label="Siguiente imagen"
-                    data-carousel={slug}
-                  >
-                    <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
-                  </button>
+                      class="carousel-prev rounded-full p-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800 transition"
+                      aria-label="Elemento anterior"
+                    >
+                      <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                      </svg>
+                    </button>
+                    {media.map((item, i) => (
+                      <button
+                        type="button"
+                        class={`carousel-dot h-2 rounded-full transition-all ${
+                          i === 0
+                            ? "w-5 bg-blue-600 dark:bg-sky-400"
+                            : "w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400"
+                        }`}
+                        aria-label={`Ver ${item.label}`}
+                        data-index={i}
+                      />
+                    ))}
+                    <button
+                      type="button"
+                      class="carousel-next rounded-full p-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800 transition"
+                      aria-label="Siguiente elemento"
+                    >
+                      <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                      </svg>
+                    </button>
+                  </div>
                 </div>
               </div>
             ) : (
-              <img
-                alt={project.title}
-                class="object-cover object-top w-full h-56 transition duration-500 sm:h-56 md:scale-110 md:group-hover:scale-105"
-                loading="lazy"
-                src={images[0]}
-              />
+              <div>
+                <div class="relative w-full aspect-video overflow-hidden rounded-xl border border-slate-200/90 bg-slate-100 shadow-sm dark:border-slate-700/80 dark:bg-slate-950">
+                  <button
+                    type="button"
+                    class="open-image-modal relative block h-full w-full cursor-zoom-in focus:outline-none"
+                    data-img-src={media[0].src}
+                    data-img-title={project.title}
+                    aria-label={`Ampliar imagen: ${project.title}`}
+                  >
+                    <img
+                      alt={project.title}
+                      class={`h-full w-full ${
+                        media[0].fit === "contain"
+                          ? "object-contain object-center"
+                          : "object-cover object-top"
+                      }`}
+                      loading="lazy"
+                      src={media[0].src}
+                    />
+                  </button>
+                </div>
+                <p class="mt-2 px-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+                  {media[0].label}
+                </p>
+              </div>
             )}
           </div>
-        </div>
 
-        <div class="w-full md:w-1/2 md:max-w-lg">
-          <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-100">
-            {project.title}
-          </h3>
-          <div class="flex flex-wrap mt-2">
-            <div class="mt-2 text-gray-700 dark:text-gray-300">
-              {project.description}
+          <div class="lg:col-span-5 min-w-0 flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-sky-400">
+                  {project.category}
+                </span>
+              </div>
+
+              <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                {project.title}
+              </h3>
+
+              <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                {project.description}
+              </p>
+
+              {project.highlights.length > 0 && (
+                <ul class="space-y-1 text-sm text-slate-600 dark:text-slate-300 list-disc ps-4">
+                  {project.highlights.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              )}
+
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                {project.stack.map((tech) => (
+                  <span class="rounded-md border border-slate-200 bg-slate-100/80 px-2 py-0.5 text-xs font-medium text-slate-700 dark:border-slate-700/80 dark:bg-slate-800/80 dark:text-slate-300">
+                    {tech}
+                  </span>
+                ))}
+              </div>
             </div>
-            <footer class="flex flex-wrap items-end justify-start gap-x-4 gap-y-2 mt-4">
+
+            <footer class="flex flex-wrap items-center gap-2.5 pt-1">
               {project.link && (
-                <LinkButton href={project.link}>
+                <LinkButton href={project.link} variant="primary">
                   <Link class="size-4" />
                   {webLabel}
                 </LinkButton>
               )}
+              {project.demoVideo && (
+                <button
+                  type="button"
+                  data-video-src={project.demoVideo.src}
+                  data-video-title={project.demoVideo.title}
+                  class="open-video-modal inline-flex items-center justify-center gap-2 px-3.5 py-2 text-sm font-medium rounded-xl border border-slate-200 bg-slate-100 text-slate-800 hover:bg-slate-200/80 hover:border-slate-300 dark:bg-slate-800/80 dark:text-slate-100 dark:border-slate-700 dark:hover:bg-slate-700/80 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                >
+                  <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5.14v14l11-7-11-7z" />
+                  </svg>
+                  {project.demoVideo.buttonLabel ?? "Ver demo en video"}
+                </button>
+              )}
               {project.productLink && project.productLabel && (
-                <LinkButton href={project.productLink}>
+                <LinkButton href={project.productLink} variant="secondary">
                   <Link class="size-4" />
                   {project.productLabel}
                 </LinkButton>
               )}
             </footer>
           </div>
-        </div>
-      </article>
-    );
+        </article>
+      );
     })
   }
 </div>
 
-<script>
-  document.querySelectorAll(".carousel").forEach((carousel) => {
-    const slides = carousel.querySelectorAll(".carousel-slide");
-    const dots = carousel.querySelectorAll(".carousel-dot");
-    const prev = carousel.querySelector(".carousel-prev");
-    const next = carousel.querySelector(".carousel-next");
-    let current = 0;
-    const total = slides.length;
+<!-- Modal Lightbox de Video -->
+<div
+  id="video-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="video-modal-title"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm"
+>
+  <div
+    class="relative flex max-h-[92vh] w-full max-w-2xl flex-col rounded-2xl border border-slate-700/80 bg-slate-900 p-4 shadow-2xl"
+  >
+    <div class="mb-3 flex items-center justify-between gap-4">
+      <h3 id="video-modal-title" class="text-sm sm:text-base font-semibold text-white">
+        Demo en video
+      </h3>
+      <button
+        id="video-modal-close"
+        type="button"
+        aria-label="Cerrar video"
+        class="inline-flex size-8 items-center justify-center rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition"
+      >
+        <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="flex items-center justify-center overflow-hidden rounded-xl bg-black">
+      <video
+        id="video-modal-player"
+        controls
+        playsinline
+        class="max-h-[78vh] w-auto max-w-full rounded-xl"
+      ></video>
+    </div>
+  </div>
+</div>
 
-    function goTo(i: number) {
-      current = (i + total) % total;
-      slides.forEach((el, j) => {
-        (el as HTMLElement).style.opacity = j === current ? "1" : "0";
-        el.setAttribute("aria-hidden", j !== current ? "true" : "false");
+<!-- Modal Lightbox de Imagen -->
+<div
+  id="image-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="image-modal-title"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm"
+>
+  <div
+    class="relative flex max-h-[92vh] w-full max-w-5xl flex-col rounded-2xl border border-slate-700/80 bg-slate-900 p-4 shadow-2xl"
+  >
+    <div class="mb-3 flex items-center justify-between gap-4">
+      <h3 id="image-modal-title" class="text-sm sm:text-base font-semibold text-white">
+        Vista ampliada
+      </h3>
+      <button
+        id="image-modal-close"
+        type="button"
+        aria-label="Cerrar imagen"
+        class="inline-flex size-8 items-center justify-center rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition"
+      >
+        <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="flex items-center justify-center overflow-hidden rounded-xl bg-slate-950">
+      <img
+        id="image-modal-img"
+        src=""
+        alt=""
+        class="max-h-[80vh] w-auto max-w-full rounded-xl object-contain"
+      />
+    </div>
+  </div>
+</div>
+
+<script>
+  function initProjectsInteractive() {
+    // Carruseles
+    document.querySelectorAll<HTMLElement>(".carousel").forEach((carousel) => {
+      if (carousel.dataset.bound === "true") return;
+      carousel.dataset.bound = "true";
+
+      const slides = carousel.querySelectorAll<HTMLElement>(".carousel-slide");
+      const dots = carousel.querySelectorAll<HTMLElement>(".carousel-dot");
+      const prev = carousel.querySelector(".carousel-prev");
+      const next = carousel.querySelector(".carousel-next");
+      const caption = carousel.querySelector(".carousel-caption");
+      let current = 0;
+      const total = slides.length;
+
+      function goTo(i: number) {
+        current = (i + total) % total;
+        slides.forEach((el, j) => {
+          const active = j === current;
+          el.classList.toggle("opacity-100", active);
+          el.classList.toggle("z-10", active);
+          el.classList.toggle("opacity-0", !active);
+          el.classList.toggle("z-0", !active);
+          el.classList.toggle("pointer-events-none", !active);
+          el.setAttribute("aria-hidden", active ? "false" : "true");
+          if (active && caption) {
+            caption.textContent = el.getAttribute("data-label") || "";
+          }
+        });
+        dots.forEach((dot, j) => {
+          const active = j === current;
+          dot.classList.toggle("w-5", active);
+          dot.classList.toggle("bg-blue-600", active);
+          dot.classList.toggle("dark:bg-sky-400", active);
+          dot.classList.toggle("w-2", !active);
+          dot.classList.toggle("bg-slate-300", !active);
+          dot.classList.toggle("dark:bg-slate-700", !active);
+        });
+      }
+
+      if (prev) prev.addEventListener("click", () => goTo(current - 1));
+      if (next) next.addEventListener("click", () => goTo(current + 1));
+      dots.forEach((dot, i) => dot.addEventListener("click", () => goTo(i)));
+    });
+
+    // Modal Lightbox de Video
+    const videoModal = document.getElementById("video-modal");
+    const player = document.getElementById("video-modal-player") as HTMLVideoElement | null;
+    const videoTitleEl = document.getElementById("video-modal-title");
+    const videoCloseBtn = document.getElementById("video-modal-close");
+
+    function closeVideoModal() {
+      if (!videoModal || !player) return;
+      videoModal.classList.add("hidden");
+      videoModal.classList.remove("flex");
+      player.pause();
+      player.removeAttribute("src");
+      player.load();
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll<HTMLButtonElement>(".open-video-modal").forEach((btn) => {
+      if (btn.dataset.bound === "true") return;
+      btn.dataset.bound = "true";
+
+      btn.addEventListener("click", () => {
+        if (!videoModal || !player) return;
+        const src = btn.getAttribute("data-video-src");
+        const title = btn.getAttribute("data-video-title") || "Demo en video";
+        if (!src) return;
+
+        if (videoTitleEl) videoTitleEl.textContent = title;
+        player.src = src;
+        videoModal.classList.remove("hidden");
+        videoModal.classList.add("flex");
+        document.body.style.overflow = "hidden";
+        player.play().catch(() => {});
       });
-      dots.forEach((dot, j) => {
-        dot.classList.toggle("bg-gray-600", j === current);
-        dot.classList.toggle("dark:bg-gray-400", j === current);
-        dot.classList.toggle("bg-gray-400", j !== current);
-        dot.classList.toggle("dark:bg-gray-600", j !== current);
+    });
+
+    if (videoCloseBtn && videoCloseBtn.dataset.bound !== "true") {
+      videoCloseBtn.dataset.bound = "true";
+      videoCloseBtn.addEventListener("click", closeVideoModal);
+    }
+
+    if (videoModal && videoModal.dataset.bound !== "true") {
+      videoModal.dataset.bound = "true";
+      videoModal.addEventListener("click", (e) => {
+        if (e.target === videoModal) closeVideoModal();
       });
     }
 
-    if (prev) prev.addEventListener("click", () => goTo(current - 1));
-    if (next) next.addEventListener("click", () => goTo(current + 1));
-    dots.forEach((dot, i) => dot.addEventListener("click", () => goTo(i)));
-  });
+    // Modal Lightbox de Imagen
+    const imageModal = document.getElementById("image-modal");
+    const modalImg = document.getElementById("image-modal-img") as HTMLImageElement | null;
+    const imageTitleEl = document.getElementById("image-modal-title");
+    const imageCloseBtn = document.getElementById("image-modal-close");
+
+    function closeImageModal() {
+      if (!imageModal || !modalImg) return;
+      imageModal.classList.add("hidden");
+      imageModal.classList.remove("flex");
+      modalImg.removeAttribute("src");
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll<HTMLButtonElement>(".open-image-modal").forEach((btn) => {
+      if (btn.dataset.bound === "true") return;
+      btn.dataset.bound = "true";
+
+      btn.addEventListener("click", () => {
+        if (!imageModal || !modalImg) return;
+        const src = btn.getAttribute("data-img-src");
+        const title = btn.getAttribute("data-img-title") || "Vista ampliada";
+        if (!src) return;
+
+        if (imageTitleEl) imageTitleEl.textContent = title;
+        modalImg.src = src;
+        modalImg.alt = title;
+        imageModal.classList.remove("hidden");
+        imageModal.classList.add("flex");
+        document.body.style.overflow = "hidden";
+      });
+    });
+
+    if (imageCloseBtn && imageCloseBtn.dataset.bound !== "true") {
+      imageCloseBtn.dataset.bound = "true";
+      imageCloseBtn.addEventListener("click", closeImageModal);
+    }
+
+    if (imageModal && imageModal.dataset.bound !== "true") {
+      imageModal.dataset.bound = "true";
+      imageModal.addEventListener("click", (e) => {
+        if (e.target === imageModal) closeImageModal();
+      });
+    }
+
+    if (!(window as any).__projectModalsEscBound) {
+      (window as any).__projectModalsEscBound = true;
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeVideoModal();
+          closeImageModal();
+        }
+      });
+    }
+  }
+
+  initProjectsInteractive();
+  document.addEventListener("astro:page-load", initProjectsInteractive);
 </script>
