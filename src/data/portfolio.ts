@@ -88,7 +88,7 @@ export const PROFILE: ProfileData = {
   whatsappUrl:
     "https://api.whatsapp.com/send?phone=5493425928293&text=" +
     encodeURIComponent("Hola Marcos, te escribo por tu portfolio."),
-  linkedinUrl: "https://www.linkedin.com/in/marcos-solis-512862283/",
+  linkedinUrl: "https://www.linkedin.com/in/marcossolis-dev/",
   githubUrl: "https://github.com/marcossolis07",
   portfolioUrl: "https://marcossolis.netlify.app/",
   resumeUrl: personalData.resume,
