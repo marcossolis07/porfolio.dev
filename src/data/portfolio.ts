@@ -118,7 +118,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     link: "https://capitalmotors.com.ar/",
     linkLabel: "capitalmotors.com.ar",
     summary:
-      "Diseño, desarrollo y mantenimiento mensual continuo de una plataforma SaaS multi-cliente en producción para concesionarias de autos.",
+      "Diseño, desarrollo y mantenimiento mensual continuo de una plataforma SaaS multi-cliente en producción para concesionarias de autos, con clientes activos como TL Autos y GL Autos.",
     highlights: [
       "Monorepo Turborepo con catálogo público personalizable por agencia, panel administrativo y panel operativo.",
       "Módulos de stock vehicular, CRM de leads, tesorería y financiación, boletos PDF, integración con Mercado Libre, gateway WhatsApp y copiloto operativo con IA.",
@@ -200,7 +200,7 @@ export const PROJECTS: ProjectItem[] = [
     category: "SaaS Multi-cliente · En producción",
     featured: true,
     description:
-      "Plataforma integral reutilizable para agencias automotrices con sitio público personalizable, panel administrativo y panel operativo multi-cliente.",
+      "Plataforma integral reutilizable para agencias automotrices en producción con clientes como TL Autos y GL Autos: sitio público personalizable, panel administrativo y panel operativo multi-cliente.",
     highlights: [
       "Stock vehicular, CRM de contactos, tesorería/financiación y boletos PDF.",
       "Integración con Mercado Libre, gateway WhatsApp y copiloto operativo con IA.",
